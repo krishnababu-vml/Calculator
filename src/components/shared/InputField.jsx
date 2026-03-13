@@ -20,7 +20,7 @@ export default function InputField({
           min={min}
           step={step}
           value={value}
-          onChange={(e) => onChange(Number(e.target.value))}
+          onChange={(e) => onChange( type === 'number' ? Number(e.target.value) : e.target.value)}
           className={`w-full rounded-md border px-4 py-3 text-gray-800 outline-none focus:ring-2 focus:ring-indigo-300 ${
             suffix ? 'pr-14' : ''
           }`}
@@ -30,7 +30,7 @@ export default function InputField({
         )}
       </div>
       {helperText && (
-        <p className="text-xs text-gray-500 mt-2">{helperText}</p>
+        <p className="text-xs text-gray-500 mt-2 suffix">{helperText}</p>
       )}
     </div>
   );

@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import OpportunityCalculator from "./components/OpportunityCalculator";
 import Login from "./components/Login";
+import { Analytics } from "@vercel/analytics/react";
+
 function App() {
   const [login, setLogin] = useState(false);
 
@@ -23,6 +25,7 @@ function App() {
     <>
       {!login && <Login loggedIn={loggedIn} />}
       {login && <OpportunityCalculator />}
+      <Analytics />
     </>
   );
 }
